@@ -1,0 +1,8 @@
+/node_modules
+/dist
+/coverage
+package-lock.json
+/tests
+.vscode/
+.DS_Store
+Thumbs.db

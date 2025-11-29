@@ -1,0 +1,61 @@
+{
+  "name": "nexli",
+  "version": "1.0.0",
+  "description": "API Request Manager with Retry, Queue, Rate-Limit, and Offline Mode.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": { 
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+   "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hmzatayab/nexli.git"
+  },
+  "homepage": "https://github.com/hmzatayab",
+  "scripts": {
+    "dev": "ts-node src/main.ts",
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "prepublishOnly": "npm run build",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "api",
+    "retry",
+    "queue",
+    "rate-limit",
+    "offline",
+    "client",
+    "http",
+    "typescript",
+    "javascript",
+    "fetch",
+    "axios",
+    "request"
+  ],
+  "author": "Hamza Tayyab",
+  "license": "ISC",
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.0.0",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.10.1",
+    "jest": "^30.2.0",
+    "rimraf": "^6.1.2",
+    "rollup": "^4.53.3",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  }
+}
