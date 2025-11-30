@@ -28,6 +28,34 @@ npm install nexli
 # or
 yarn add nexli
 ```
+# 🚀 Where Should You Use Nexli? (Backend vs. Frontend)
+Nexli is generally **more suitable for Frontend (React/JSX)** applications, but it can also be used in the Backend (Node.js) depending on your needs.
+
+Here is a breakdown of where Nexli is most effective and why:
+
+### 1. ⚛️ Frontend (React, Vue, etc.) - Most Perfect Fit
+The core features that make Nexli unique are primarily designed for the browser environment:
+| Feature | Reason |
+| :--- | :--- |
+| **🔌 Offline Mode / Synchronization** | This feature relies on Local Storage (available only in the browser). It automatically saves requests when the user is offline and syncs them upon reconnection. This is a key feature that makes Nexli ideal for the frontend. |
+| **🚦 Rate Limiting**  | It helps ensure the client (browser) does not overwhelm the backend API by controlling the request velocity.|
+| **📦 Request Queueing** | Managing and prioritizing requests when a user performs many quick actions is a common frontend concern. |
+| **🌐 Adapter Support**  | The default adapter is the native Fetch API, which is a browser standard. |
+
+**Conclusion:** If your priority is Offline Synchronization, managing network stability for users, and controlling front-end request queues, Nexli should be used in your React/Frontend code.
+
+### 2. 🟢 Backend (Node.js) - Viable (But Less Necessary)
+You can certainly use Nexli in a Node.js environment, especially when configured with the **Axios adapter**.
+
+| Feature | Reason |
+| :--- | :--- |
+| **🛡️ Smart Retries** | When your Node.js server calls a Third-Party API (like a payment service or data feed), automatic retries on transient server errors (5xx) are highly beneficial for reliability. |
+| **📦 Request Queueing**  | If your server needs to send a large volume of requests to a single external service, queueing and concurrency limits can prevent overloading that external API.|
+| **🔌 Offline Sync** | This feature will not work out-of-the-box in Node.js, as it relies on the browser's Local Storage. |
+
+**Conclusion:** In the backend, you often have other robust ways to handle retries (e.g., built-in features of libraries like Axios or specific SDKs like the OpenAI one you are using). If you specifically need a unified solution for queueing and advanced retries when talking to other REST APIs, you can use it. However, its biggest advantage (Offline Sync) is lost here.
+
+
 # 🛠️ Usage Guide
 
 ### Step 1: Initialize the Client

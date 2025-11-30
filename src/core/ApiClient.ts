@@ -158,10 +158,29 @@ export class ApiClient {
    */
   public get(
     url: string,
-    params?: Record<string, any>,
+    paramsOrOptions?: Record<string, any> | RequestOptions,
     options?: RequestOptions
   ): Promise<ApiResponse> {
-    return this.createApiRequest("GET", url, params, options);
+    let finalParams: Record<string, any> | undefined;
+    let finalOptions: RequestOptions | undefined;
+
+    if (paramsOrOptions && !options) {
+      if (
+        paramsOrOptions.hasOwnProperty("headers") ||
+        paramsOrOptions.hasOwnProperty("priority")
+      ) {
+        finalOptions = paramsOrOptions as RequestOptions;
+        finalParams = undefined;
+      } else {
+        finalParams = paramsOrOptions;
+        finalOptions = undefined;
+      }
+    } else {
+      finalParams = paramsOrOptions as Record<string, any>;
+      finalOptions = options;
+    }
+
+    return this.createApiRequest("GET", url, finalParams, finalOptions);
   }
 
   /**
