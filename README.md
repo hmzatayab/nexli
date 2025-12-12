@@ -28,6 +28,19 @@ npm install nexli
 # or
 yarn add nexli
 ```
+# 🎮 Interactive Demo & Documentation
+
+Don't just take our word for it **see Nexli in action.**
+
+We have built a dedicated **Playground** where you can simulate real-world network chaos.
+Toggle **Offline Mode**, trigger **500 Server Errors**, and watch how Nexli's **Priority Queue** and **Auto-Retry System** handle the traffic gracefully.
+
+> ⚡ **Try it out:** Experience the "Chaos Mode" and visualize the Request Queue in real-time.
+
+[![Visit Website](https://img.shields.io/badge/🚀_Launch_Live_Demo_%26_Docs-000?style=for-the-badge&logo=vercel&logoColor=white)](https://nexli.vercel.app/)
+
+[**Explore Full Documentation →**](https://nexli.vercel.app/)
+
 # 🚀 Where Should You Use Nexli? (Backend vs. Frontend)
 Nexli is generally **more suitable for Frontend (React/JSX)** applications, but it can also be used in the Backend (Node.js) depending on your needs.
 
@@ -163,10 +176,11 @@ offlineClient.post('/analytics', { event: 'checkout_fail' });
 
 
 
- # ⚙️ Configuration Options
+# ⚙️ Configuration Options
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | **`baseUrl`** | `string` | `""` | The root URL for all API requests. |
+| **`debug`** | `boolean` | `false` | Enables detailed logs in the console for debugging. |
 | **`adapter`** | `'fetch'/'axios'` | `'fetch'` | Network execution engine. |
 | **`retry.maxAttempts`** | `number` | `3` | Max number of times to retry on failure. |
 | **`queue.concurrency`** | `number` | `5` | Maximum requests processed simultaneously. |

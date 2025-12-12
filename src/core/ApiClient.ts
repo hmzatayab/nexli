@@ -29,6 +29,12 @@ export class ApiClient {
    * @param userConfig - Optional user-provided configuration object.
    */
   constructor(userConfig: Partial<ApiClientConfig> = {}) {
+    if (typeof userConfig.debug !== "undefined") {
+      logger.setEnabled(userConfig.debug);
+    } else {
+      logger.setEnabled(false);
+    }
+
     this.config = {
       ...DEFAULT_CONFIG,
       ...userConfig,

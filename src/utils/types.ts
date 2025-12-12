@@ -51,6 +51,7 @@ export interface ApiError extends Error {
 
 export interface ApiClientConfig {
   baseUrl?: string;
+  debug?: boolean;
   defaultHeaders?: Record<string, string>;
   retry: {
     maxAttempts: number;

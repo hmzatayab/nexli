@@ -1,6 +1,6 @@
 {
   "name": "nexli",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "API Request Manager with Retry, Queue, Rate-Limit, and Offline Mode.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
